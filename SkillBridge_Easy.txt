@@ -1,0 +1,156 @@
+SKILLBRIDGE AI - EASY EXPLANATION
+=================================
+
+WHAT IS THIS PROJECT?
+---------------------
+You paste your resume + one job description (company role).
+The app gives a READINESS SCORE out of 100 for that exact job.
+It also shows:
+- Matched skills (what you already have)
+- Missing skills (what to learn, in correct order)
+- Category scores (Programming, AI/ML, Data, Cloud...)
+- 14-day study plan made from your gaps
+- Likely interview questions for your missing skills
+- Downloadable report
+
+No API key. Sample resume + sample JD are inside the app for demo.
+
+WHY IS IT UNIQUE? (interviewer will notice)
+-------------------------------------------
+Your other projects: Mock Interview Coach, Legal Simplifier, Traffic,
+FRIDAY, NLP Smart Reply, Cricket No-Ball, Food Calorie.
+This one is DIFFERENT:
+1. It is about PLACEMENT itself - every interviewer understands it fast.
+2. EXPLAINABLE ML - normal apps give one magic number. This app shows
+   the full formula with your real numbers. Interviewer asks "why 60?"
+   You answer line by line. This looks very professional.
+3. WEIGHTED gaps - missing Docker is not equal to missing Excel.
+   The app gives correct learning order, not a random list.
+4. ACTION output - score + 14-day plan + interview questions.
+   Not only prediction, full solution.
+
+HOW ML WORKS - STEP BY STEP (easy words)
+----------------------------------------
+Step 1: SKILL FINDING
+App has a list of 45+ skills with other names.
+Example: sklearn = Scikit-learn, JS = JavaScript.
+It searches both resume and JD and finds skills.
+Smart check: "Java" is NOT found inside "JavaScript".
+
+Step 2: TF-IDF (main ML part)
+TF-IDF changes words into numbers.
+Important word = high number. Common word like "the" = low number.
+"machine learning" together counts as one strong signal.
+Resume becomes one list of numbers. JD becomes one list of numbers.
+
+Step 3: COSINE SIMILARITY
+This checks: are both number lists pointing in same direction?
+Same topic = score near 1. Different topic = near 0.
+Resume and JD style is different, so good match is around 0.13-0.35.
+App shows the real number and scaled score. Honest, no fake numbers.
+
+Step 4: WEIGHTED SKILL SCORE
+JD repeats a skill = that skill is more important = more weight.
+AI/ML skill weight is high. Soft skill weight is low.
+Skill score = matched skill weight / total JD skill weight x 100.
+
+Step 5: FINAL READINESS SCORE
+Readiness = 50% skill match + 30% TF-IDF similarity
+          + 20% resume sections (projects, education, links etc.)
+
+SAMPLE DEMO NUMBERS (real, tested)
+----------------------------------
+Sample resume vs AI/ML Intern JD:
+Readiness = 60/100
+Skill match = 61.0, TF-IDF cosine = 0.134, Resume sections = 91.4
+Matched 16 skills: Python, Machine Learning, NLP, Computer Vision,
+Scikit-learn, Model Deployment, SQL, Data Structures, Pandas, NumPy,
+REST API, Flask, Git, Communication, Teamwork, Problem Solving
+Missing 10 skills: Deep Learning, TensorFlow, PyTorch, Data Analysis,
+Statistics, AWS, Docker, CI/CD, Testing, Agile
+Category: Programming 100, Web 100, AI/ML 62, Data 50, Cloud 0
+
+Say this in demo: "Score is 60 because Cloud is 0 and Deep Learning
+is missing. My 14-day plan fixes exactly these gaps first."
+
+2-MINUTE DEMO SCRIPT (say exactly this)
+---------------------------------------
+"Good morning sir/ma'am. My project is SkillBridge AI, an explainable
+placement readiness analyzer.
+
+Problem: students apply to companies without knowing if their resume
+matches the job. Normal resume checkers give one number, no reason.
+
+My solution: paste resume and job description. [Click sample button]
+[Click Analyse] The app gives readiness 60 out of 100 for this AI/ML
+intern role.
+
+This score is explainable. 50 percent is weighted skill match,
+30 percent is TF-IDF cosine similarity using scikit-learn, and
+20 percent is resume section completeness. Formula is visible here.
+
+Matched skills are Python, Machine Learning, NLP, Scikit-learn.
+Missing skills are Deep Learning, Docker, AWS, CI/CD - in priority
+order, because JD weight is calculated for every skill.
+
+From these gaps, the app generates a 14-day study plan and likely
+interview questions. Report can be downloaded.
+
+No API key is used. Everything runs locally, so resume data is
+private. Thank you, I am ready for your questions."
+
+VIVA ANSWERS - SHORT AND EASY
+-----------------------------
+Q: What is TF-IDF?
+A: It gives high value to important words and low value to common
+   words. Words become numbers, then computer can compare documents.
+
+Q: Why cosine similarity?
+A: It checks topic direction, not document length. Long resume and
+   short JD can still match.
+
+Q: Why score 60 only?
+A: Skill match 61, TF-IDF similarity low because writing style is
+   different, sections 91. Weighted formula gives 60. Cloud skills
+   are missing, that is the main gap.
+
+Q: Is this supervised learning?
+A: No. No labelled training data. TF-IDF is unsupervised. That is
+   why it works for any company role.
+
+Q: How is it different from ATS?
+A: ATS helps company reject students. SkillBridge helps student
+   improve before applying. Opposite user, same core idea.
+
+Q: Limitation?
+A: Skill list is hand-made, new skill name can be missed. It checks
+   skill presence, not deep experience.
+
+Q: Future improvement?
+A: Use embeddings for meaning-based matching. Example: "built ML
+   models" will match "machine learning experience" automatically.
+
+Q: How did you test?
+A: 13 unit tests. Perfect match, empty resume, Java/JavaScript trap,
+   TF-IDF same text = 1, different text = near 0. All pass.
+
+HOW TO RUN ON YOUR MAC
+----------------------
+1. Unzip skillbridge-ai.zip
+2. Double-click run-skillbridge.command
+   First time 2-3 minutes setup. Mac blocks? Right-click -> Open.
+3. Browser opens. Click "Load sample resume + JD", then
+   "Analyse readiness".
+
+DEPLOY FREE (for CV link)
+-------------------------
+1. Push folder to GitHub.
+2. share.streamlit.io -> New app -> repo -> app.py -> Deploy.
+3. No API key needed. Put live link in CV.
+
+RESUME LINE
+-----------
+SkillBridge AI - Explainable placement readiness analyzer using
+TF-IDF cosine similarity (scikit-learn) and weighted skill-gap
+scoring; generates 14-day study plans and interview questions.
+Python, Streamlit, 13 unit tests, deployed on Streamlit Cloud.
